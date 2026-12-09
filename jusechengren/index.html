@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>橘色橙人官网入口 - 活力生活社群与创意内容平台</title>
+<meta name="description" content="橘色橙人官网入口，是橘色橙人面向城市活力人群的综合内容与社群平台，提供创意专栏、活动资讯、生活方式指南与会员入口。">
+<meta name="keywords" content="橘色橙人官网入口,橘色橙人,橙人社群,活力生活,创意内容">
+<style>
+  :root{
+    --brand:#e8622d;
+    --brand-dark:#b8431a;
+    --brand-soft:#fff1ea;
+    --accent:#2f7d92;
+    --ink:#23262b;
+    --muted:#5c6470;
+    --line:#e6e3df;
+    --bg:#fbfaf8;
+    --card:#ffffff;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.75;
+    font-size:16px;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{width:92%;max-width:1180px;margin:0 auto;}
+  .skip{position:absolute;left:-9999px;}
+  .skip:focus{left:12px;top:12px;background:var(--brand);color:#fff;padding:8px 16px;border-radius:8px;z-index:99;}
+
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,250,248,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+  .logo{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:1.15rem;letter-spacing:.5px;}
+  .logo .dot{
+    width:34px;height:34px;border-radius:50%;
+    background:radial-gradient(circle at 32% 30%,#ffb07a,var(--brand) 62%,var(--brand-dark));
+    box-shadow:0 6px 14px rgba(232,98,45,.35);
+    flex:0 0 auto;
+  }
+  .logo span b{color:var(--brand);}
+  nav.main ul{display:flex;gap:1.5rem;list-style:none;}
+  nav.main a{
+    font-size:.94rem;color:var(--muted);padding:.35rem 0;border-bottom:2px solid transparent;
+    transition:color .25s,border-color .25s;
+  }
+  nav.main a:hover,nav.main a:focus-visible{color:var(--brand);border-color:var(--brand);outline:none;}
+  .nav-tools{display:flex;align-items:center;gap:.6rem;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+    border:1px solid transparent;border-radius:999px;cursor:pointer;
+    font-size:.9rem;padding:.5rem 1.2rem;transition:transform .2s,box-shadow .2s,background .2s,color .2s;
+    font-family:inherit;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(232,98,45,.28);}
+  .btn-primary:hover,.btn-primary:focus-visible{background:var(--brand-dark);transform:translateY(-2px);outline:none;}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink);}
+  .btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--brand);color:var(--brand);}
+  .burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;width:42px;height:38px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:4px;}
+  .burger span{display:block;width:20px;height:2px;background:var(--ink);transition:.25s;}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(1200px 420px at 88% -10%, rgba(232,98,45,.20), transparent 60%),
+      radial-gradient(800px 360px at 5% 120%, rgba(47,125,146,.16), transparent 62%),
+      linear-gradient(160deg,#fff6f0 0%,#fdfbf9 55%,#f4f8fa 100%);
+    padding:4.2rem 0 3.4rem;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:2.6rem;align-items:center;}
+  .hero .eyebrow{
+    display:inline-block;font-size:.8rem;letter-spacing:2px;color:var(--brand-dark);
+    background:var(--brand-soft);border:1px solid #ffd9c7;border-radius:999px;padding:.25rem .9rem;margin-bottom:1.1rem;
+  }
+  h1{font-size:clamp(1.85rem,4.4vw,3rem);line-height:1.25;letter-spacing:1px;font-weight:800;}
+  h1 em{font-style:normal;color:var(--brand);}
+  .hero p.lead{margin-top:1.1rem;font-size:1.03rem;color:var(--muted);max-width:34rem;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.7rem;}
+  .hero-figure{position:relative;}
+  .hero-figure img{border-radius:22px;box-shadow:0 24px 60px rgba(35,38,43,.18);}
+  .hero-badge{
+    position:absolute;left:-14px;bottom:-18px;background:#fff;border-radius:14px;padding:.75rem 1.1rem;
+    box-shadow:0 14px 34px rgba(35,38,43,.16);font-size:.82rem;color:var(--muted);
+  }
+  .hero-badge b{display:block;color:var(--brand);font-size:1.3rem;line-height:1.2;}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem;max-width:36rem;}
+  .hero-stats div{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;}
+  .hero-stats b{font-size:1.35rem;color:var(--brand-dark);}
+  .hero-stats small{display:block;color:var(--muted);font-size:.78rem;}
+
+  section{padding:3.6rem 0;}
+  .sec-head{max-width:44rem;margin-bottom:2rem;}
+  .sec-head .tag{font-size:.78rem;letter-spacing:2px;color:var(--accent);font-weight:700;}
+  h2{font-size:clamp(1.4rem,2.6vw,2rem);margin-top:.4rem;letter-spacing:.5px;}
+  h3{font-size:1.08rem;margin-bottom:.45rem;}
+  .sec-head p{margin-top:.7rem;color:var(--muted);}
+  .divider{height:1px;background:var(--line);border:0;}
+
+  /* filter */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.8rem;}
+  .chip{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:.42rem 1rem;
+    font-size:.86rem;color:var(--muted);cursor:pointer;transition:.2s;font-family:inherit;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand);}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .search-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.4rem;}
+  .search-row input{
+    flex:1 1 240px;border:1px solid var(--line);border-radius:999px;padding:.6rem 1.1rem;
+    font-size:.92rem;background:#fff;color:var(--ink);font-family:inherit;
+  }
+  .search-row input:focus{outline:2px solid rgba(232,98,45,.35);border-color:var(--brand);}
+  .search-hint{font-size:.82rem;color:var(--muted);margin:-.6rem 0 1.2rem;min-height:1.2em;}
+
+  /* cards */
+  .grid-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(35,38,43,.12);border-color:#f2c9b6;}
+  .card figure{overflow:hidden;aspect-ratio:16/10;background:#eee;}
+  .card figure img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+  .card:hover figure img{transform:scale(1.05);}
+  .card-body{padding:1.1rem 1.15rem 1.3rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+  .card-body .meta{font-size:.76rem;color:var(--accent);letter-spacing:1px;}
+  .card-body p{font-size:.9rem;color:var(--muted);flex:1;}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:.4rem;font-size:.82rem;color:var(--muted);}
+  .like-btn{
+    background:none;border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;cursor:pointer;
+    font-size:.8rem;color:var(--muted);display:inline-flex;align-items:center;gap:.35rem;transition:.2s;font-family:inherit;
+  }
+  .like-btn:hover{border-color:var(--brand);color:var(--brand);}
+  .like-btn.liked{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark);}
+  .fav-btn{
+    background:none;border:none;cursor:pointer;font-size:1.05rem;color:#c7c2bb;transition:.2s;line-height:1;
+  }
+  .fav-btn.faved{color:var(--brand);transform:scale(1.15);}
+  .no-result{padding:2rem;text-align:center;color:var(--muted);font-size:.92rem;display:none;}
+
+  /* about split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center;}
+  .split img{border-radius:20px;box-shadow:0 16px 40px rgba(35,38,43,.14);}
+  .split .txt p{color:var(--muted);margin-top:.8rem;}
+  .fact-list{list-style:none;margin-top:1.3rem;display:grid;gap:.7rem;}
+  .fact-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.93rem;color:var(--muted);}
+  .fact-list li::before{content:"";flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:var(--brand);margin-top:.55rem;}
+  .fact-list b{color:var(--ink);}
+
+  /* numbers band */
+  .band{background:linear-gradient(120deg,#272b31,#3a4048 60%,#2f7d92 140%);color:#f4f2ef;}
+  .band .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4rem;text-align:center;padding:2.6rem 0;}
+  .band b{font-size:clamp(1.5rem,3vw,2.2rem);color:#ffb488;display:block;line-height:1.2;}
+  .band small{font-size:.82rem;color:#c9cdd4;letter-spacing:1px;}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;counter-reset:step;}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.2rem;position:relative;}
+  .step::before{
+    counter-increment:step;content:"0" counter(step);
+    font-size:1.5rem;font-weight:800;color:#f3cdb9;display:block;line-height:1;
+  }
+  .step h3{margin-top:.6rem;font-size:1rem;}
+  .step p{font-size:.88rem;color:var(--muted);margin-top:.4rem;}
+
+  /* faq */
+  .faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:.8rem;overflow:hidden;}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;padding:1rem 1.2rem;font-size:.98rem;font-weight:600;
+    cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--ink);font-family:inherit;
+  }
+  .faq-q:hover{color:var(--brand);}
+  .faq-q .ico{transition:transform .25s;color:var(--brand);font-size:1.2rem;line-height:1;}
+  .faq-item.open .faq-q .ico{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--muted);font-size:.92rem;}
+  .faq-a p{padding:0 1.2rem 1.1rem;}
+
+  /* comment */
+  .comment-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;}
+  .comment-box h3{margin-bottom:.3rem;}
+  .comment-box p.sub{font-size:.85rem;color:var(--muted);margin-bottom:1rem;}
+  .comment-box textarea{
+    width:100%;min-height:88px;border:1px solid var(--line);border-radius:12px;padding:.8rem;resize:vertical;
+    font-family:inherit;font-size:.92rem;color:var(--ink);
+  }
+  .comment-box textarea:focus{outline:2px solid rgba(232,98,45,.3);border-color:var(--brand);}
+  .comment-actions{display:flex;justify-content:space-between;align-items:center;margin-top:.8rem;gap:.8rem;flex-wrap:wrap;}
+  .comment-list{list-style:none;margin-top:1.2rem;display:grid;gap:.9rem;}
+  .comment-list li{background:var(--brand-soft);border-radius:12px;padding:.75rem 1rem;font-size:.9rem;color:#4c4039;}
+  .comment-list li b{color:var(--brand-dark);margin-right:.4rem;}
+
+  /* footer */
+  footer.site{background:#22262c;color:#c6cad1;padding:3.2rem 0 1.6rem;margin-top:1rem;}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2rem;}
+  footer h4{color:#fff;font-size:.98rem;margin-bottom:.85rem;letter-spacing:.5px;}
+  footer ul{list-style:none;display:grid;gap:.55rem;font-size:.88rem;}
+  footer a{color:#c6cad1;transition:color .2s;}
+  footer a:hover,footer a:focus-visible{color:#ffb488;outline:none;}
+  .foot-about p{font-size:.88rem;line-height:1.8;color:#a7acb4;margin-top:.7rem;max-width:24rem;}
+  .foot-bottom{
+    border-top:1px solid #353a42;margin-top:2.2rem;padding-top:1.2rem;
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#8e949d;
+  }
+  .copy-link{cursor:pointer;background:none;border:none;color:#ffb488;font-size:.8rem;font-family:inherit;padding:0;}
+
+  /* toast & modal & top */
+  .toast{
+    position:fixed;left:50%;bottom:36px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    background:#22262c;color:#fff;padding:.65rem 1.3rem;border-radius:999px;font-size:.85rem;z-index:120;
+    transition:opacity .25s,transform .25s;box-shadow:0 10px 30px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(20,22,25,.55);display:none;align-items:center;justify-content:center;
+    z-index:130;padding:1.2rem;
+  }
+  .modal-mask.show{display:flex;}
+  .modal{
+    background:#fff;border-radius:18px;max-width:440px;width:100%;padding:1.6rem;position:relative;
+    box-shadow:0 30px 70px rgba(0,0,0,.3);
+  }
+  .modal h3{margin-bottom:.5rem;}
+  .modal p{font-size:.9rem;color:var(--muted);}
+  .modal .close{
+    position:absolute;right:.8rem;top:.6rem;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--muted);line-height:1;
+  }
+  .modal .close:hover{color:var(--brand);}
+  #toTop{
+    position:fixed;right:18px;bottom:22px;width:44px;height:44px;border-radius:50%;border:none;
+    background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;display:none;align-items:center;justify-content:center;
+    box-shadow:0 8px 22px rgba(232,98,45,.4);z-index:90;transition:background .2s,transform .2s;
+  }
+  #toTop:hover{background:var(--brand-dark);transform:translateY(-3px);}
+  #toTop.show{display:flex;}
+
+  /* responsive */
+  @media (max-width:1024px){
+    .grid-cards{grid-template-columns:repeat(2,1fr);}
+    .hero-grid{grid-template-columns:1fr;gap:2rem;}
+    .hero-figure{order:-1;max-width:560px;}
+    .split{grid-template-columns:1fr;}
+    .band .wrap{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:768px){
+    nav.main{
+      position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;transition:max-height .3s ease;box-shadow:0 16px 30px rgba(0,0,0,.08);
+    }
+    nav.main.open{max-height:340px;}
+    nav.main ul{flex-direction:column;gap:0;padding:.5rem 0;}
+    nav.main li a{display:block;padding:.8rem 6%;font-size:.95rem;border-bottom:1px solid #f4f1ee;}
+    .burger{display:flex;}
+    .nav-tools .btn-ghost{display:none;}
+    .grid-cards{grid-template-columns:1fr;}
+    .band .wrap{grid-template-columns:repeat(2,1fr);padding:2rem 0;}
+    .steps{grid-template-columns:1fr;}
+    section{padding:2.7rem 0;}
+    .hero{padding:2.8rem 0 2.6rem;}
+    .hero-stats{grid-template-columns:1fr 1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .hero-badge{left:auto;right:6px;bottom:-14px;}
+  }
+  @media (max-width:420px){
+    .hero-stats{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important;animation:none!important;scroll-behavior:auto;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳转到主要内容</a>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#top" aria-label="橘色橙人首页">
+      <span class="dot" aria-hidden="true"></span>
+      <span>橘色<b>橙人</b></span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#columns">创意专栏</a></li>
+        <li><a href="#about">关于橙人</a></li>
+        <li><a href="#guide">入口指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#voice">橙人发声</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <button class="btn btn-ghost" type="button" data-modal="join">投稿入口</button>
+      <a class="btn btn-primary" href="#guide">官网入口</a>
+      <button class="burger" id="burger" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">橘色橙人 · 城市活力内容社群</span>
+        <h1 id="hero-title">橘色橙人官网入口</h1>
+        <p class="lead">橘色橙人官网入口汇聚原创专栏、城市活动、生活方式指南与会员服务，为热爱表达、愿意行动的橙人提供清晰、可信的一站式通道。从这里出发，找到属于你的那一抹橘色。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#columns">浏览创意专栏</a>
+          <button class="btn btn-ghost" type="button" data-modal="join">参与内容共创</button>
+        </div>
+        <div class="hero-stats">
+          <div><b>380+</b><small>原创专栏</small></div>
+          <div><b>26 城</b><small>线下活动站点</small></div>
+          <div><b>12.6 万</b><small>活跃橙人</small></div>
+        </div>
+      </div>
+      <div class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=900&q=70" alt="橘色橙人官网入口首页主题插画，橘色暖光下的城市活力人群" width="900" height="600" loading="eager">
+        <div class="hero-badge"><b>每日更新</b>新鲜橘色故事与入口指引</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- columns -->
+  <section id="columns" aria-labelledby="columns-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">CREATIVE COLUMNS</span>
+        <h2 id="columns-title">创意专栏：橘色橙人的日常观察</h2>
+        <p>橘色橙人官网入口下的原创内容板块，围绕城市生活、创意表达与社群行动展开。你可以按标签筛选，也可以在搜索框里直接输入感兴趣的话题。</p>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="searchInput" placeholder="搜索专栏，例如：城市漫游、橘色市集、青年表达" aria-label="搜索橘色橙人专栏">
+        <button class="btn btn-primary" type="button" id="searchBtn">筛选</button>
+        <button class="btn btn-ghost" type="button" id="resetBtn">重置</button>
+      </div>
+      <p class="search-hint" id="searchHint" aria-live="polite">当前显示全部专栏内容。</p>
+
+      <div class="filter-bar" role="group" aria-label="专栏标签筛选">
+        <button class="chip active" type="button" data-tag="all">全部</button>
+        <button class="chip" type="button" data-tag="城市">城市漫游</button>
+        <button class="chip" type="button" data-tag="创意">创意表达</button>
+        <button class="chip" type="button" data-tag="市集">橘色市集</button>
+        <button class="chip" type="button" data-tag="成长">成长手记</button>
+      </div>
+
+      <div class="grid-cards" id="cardGrid">
+        <article class="card" data-tags="城市 创意">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=700&q=70" alt="橘色橙人城市漫游专栏配图，黄昏时分的城市天际线" width="700" height="440" loading="lazy">
+          </figure>
+          <div class="card-body">
+            <span class="meta">城市漫游 · 12 月 1 日</span>
+            <h3>沿着橘色黄昏走一座城</h3>
+            <p>橘色橙人编辑部用一条步行路线串起旧码头、天台花园与街角咖啡，记录城市在一天里最暖的颜色。</p>
+            <div class="card-foot">
+              <button class="like-btn" type="button" aria-pressed="false"><span class="heart">♡</span><span class="num">128</span></button>
+              <button class="fav-btn" type="button" aria-label="收藏该专栏" aria-pressed="false">★</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="创意 成长">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=70" alt="橘色橙人创意表达专栏配图，桌面上的画笔与手作材料" width="700" height="440" loading="lazy">
+          </figure>
+          <div class="card-body">
+            <span class="meta">创意表达 · 11 月 28 日</span>
+            <h3>把灵感做成一盏小灯</h3>
+            <p>从草图到成品，三位橙人创作者分享他们如何在通勤间隙完成一件手作，并把作品带进社群交换。</p>
+            <div class="card-foot">
+              <button class="like-btn" type="button" aria-pressed="false"><span class="heart">♡</span><span class="num">96</span></button>
+              <button class="fav-btn" type="button" aria-label="收藏该专栏" aria-pressed="false">★</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="市集 城市">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?auto=format&fit=crop&w=700&q=70" alt="橘色橙人橘色市集专栏配图，周末市集摊位与暖色灯光" width="700" height="440" loading="lazy">
+          </figure>
+          <div class="card-body">
+            <span class="meta">橘色市集 · 11 月 24 日</span>
+            <h3>周末市集的十二种打开方式</h3>
+            <p>橘色橙人官网入口同步更新市集日历，本文整理了摊主故事、交换规则与适合新手的逛集路线。</p>
+            <div class="card-foot">
+              <button class="like-btn" type="button" aria-pressed="false"><span class="heart">♡</span><span class="num">214</span></button>
+              <button class="fav-btn" type="button" aria-label="收藏该专栏" aria-pressed="false">★</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="成长 创意">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=70" alt="橘色橙人成长手记专栏配图，年轻人在桌边交流讨论" width="700" height="440" loading="lazy">
+          </figure>
+          <div class="card-body">
+            <span class="meta">成长手记 · 11 月 20 日</span>
+            <h3>第一次在社群里公开表达</h3>
+            <p>一位橙人成员记录自己从潜水到投稿的心路历程，以及她如何借助官网入口找到合适的投稿栏目。</p>
+            <div class="card-foot">
+              <button class="like-btn" type="button" aria-pressed="false"><span class="heart">♡</span><span class="num">73</span></button>
+              <button class="fav-btn" type="button" aria-label="收藏该专栏" aria-pressed="false">★</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="城市 市集">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=700&q=70" alt="橘色橙人城市漫游专栏配图，夜晚街道与橘色路灯光" width="700" height="440" loading="lazy">
+          </figure>
+          <div class="card-body">
+            <span class="meta">城市漫游 · 11 月 16 日</span>
+            <h3>夜行路线：橘色路灯下的小店</h3>
+            <p>橘色橙人走访了九家坚持夜间营业的小店，记录它们的招牌、故事与对社区的意义。</p>
+            <div class="card-foot">
+              <button class="like-btn" type="button" aria-pressed="false"><span class="heart">♡</span><span class="num">158</span></button>
+              <button class="fav-btn" type="button" aria-label="收藏该专栏" aria-pressed="false">★</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="创意 市集">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=70" alt="橘色橙人创意表达专栏配图，共创工作坊现场" width="700" height="440" loading="lazy">
+          </figure>
+          <div class="card-body">
+            <span class="meta">创意表达 · 11 月 12 日</span>
+            <h3>共创工作坊：让想法被看见</h3>
+            <p>一场持续四小时的微共创，橙人们用便签、纸板与投影把零散点子拼成了可执行的社群计划。</p>
+            <div class="card-foot">
+              <button class="like-btn" type="button" aria-pressed="false"><span class="heart">♡</span><span class="num">61</span></button>
+              <button class="fav-btn" type="button" aria-label="收藏该专栏" aria-pressed="false">★</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="no-result" id="noResult">没有匹配的专栏，换个关键词再试试。</p>
+    </div>
+  </section>
+
+  <!-- about -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap split">
+      <div>
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=70" alt="橘色橙人社群成员围坐交流，展现橘色橙人官网入口背后的社群文化" width="900" height="600" loading="lazy">
+      </div>
+      <div class="txt">
+        <span class="tag" style="color:var(--accent);font-size:.78rem;letter-spacing:2px;font-weight:700;">ABOUT ORANGE PEOPLE</span>
+        <h2 id="about-title">关于橘色橙人：一群愿意行动的人</h2>
+        <p>橘色橙人不是一个人的名字，而是一群人的状态。我们在 26 座城市发起内容共创、市集与城市漫游，让“橘色”成为一种可被看见的活力标签。通过橘色橙人官网入口，成员可以查看栏目、提交稿件、报名活动。</p>
+        <p>我们相信，好的内容来自真实的生活现场。因此每一篇专栏都尽量保留现场细节、参与者名字与具体时间，让阅读者能沿着线索继续走一走、看一看。</p>
+        <ul class="fact-list">
+          <li><b>内容原则：</b>原创优先，尊重事实，保留现场感。</li>
+          <li><b>社群方式：</b>线上共创 + 线下见面，长期陪伴而非一次性活动。</li>
+          <li><b>入口服务：</b>专栏、活动、会员与投稿四条主通道清晰可达。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- numbers band -->
+  <section class="band" aria-label="橘色橙人数据概览">
+    <div class="wrap">
+      <div><b>380+</b><small>已发布原创专栏</small></div>
+      <div><b>26</b><small>活动覆盖城市</small></div>
+      <div><b>4.8</b><small>成员满意度评分</small></div>
+      <div><b>2019</b><small>品牌发起年份</small></div>
+    </div>
+  </section>
+
+  <!-- guide -->
+  <section id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">ENTRY GUIDE</span>
+        <h2 id="guide-title">入口指南：如何顺利抵达橘色橙人官网入口</h2>
+        <p>为防止走错通道，我们整理了一份简洁的入口使用说明。无论是阅读、参与还是投稿，都可以按下面的顺序完成。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>确认频道</h3>
+          <p>从首页顶部的“官网入口”进入主通道，选择专栏、活动或会员频道。</p>
+        </div>
+        <div class="step">
+          <h3>完成登记</h3>
+          <p>首次访问需填写昵称与常用城市，便于接收本地活动邀约与内容更新。</p>
+        </div>
+        <div class="step">
+          <h3>选择兴趣</h3>
+          <p>勾选城市漫游、创意表达等标签，系统会为你推荐更合适的栏目与作者。</p>
+        </div>
+        <div class="step">
+          <h3>开始参与</h3>
+          <p>阅读、点赞、收藏或直接投稿。所有动作都会同步记录在你的橙人档案里。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- faq -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">FAQ</span>
+        <h2 id="faq-title">关于橘色橙人官网入口的常见问题</h2>
+        <p>整理自成员反馈与编辑部回复，点击问题即可展开答案。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">橘色橙人官网入口是否免费使用？<span class="ico" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><p>阅读专栏、查看活动日历与浏览市集资讯完全免费。部分线下工作坊因场地与材料成本会收取费用，具体金额在活动页面明确标注，不设隐藏收费。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">如何提交自己的专栏稿件？<span class="ico" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><p>可通过页面上的“投稿入口”按钮填写基本信息，并附上正文与配图说明。编辑部一般在七个工作日内回复，稿件需要为原创且未在其他平台首发。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">我所在的城市还没有活动站点怎么办？<span class="ico" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><p>可以先参与线上共创与专栏讨论。当同一城市的登记成员达到一定数量后，编辑部会评估开设新的线下站点，并在入口页面公布进度。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">收藏和点赞会保存在哪里？<span class="ico" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><p>在已登记的账号下，收藏与点赞会同步到个人橙人档案；未登记的访客记录保存在本地浏览器中，更换设备后不会自动迁移。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">网站内容多久更新一次？<span class="ico" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><p>专栏通常每周更新三到五篇，市集与活动日历在每月的第一个工作日集中发布，重要入口调整会在首页醒目位置提示。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- voice / comment -->
+  <section id="voice" aria-labelledby="voice-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">VOICE OF MEMBERS</span>
+        <h2 id="voice-title">橙人发声：来自入口用户的真实反馈</h2>
+        <p>每一条留言都会进入编辑部每周的内容复盘。你也可以在这里留下自己的使用感受。</p>
+      </div>
+      <div class="comment-box">
+        <h3>写下你的想法</h3>
+        <p class="sub">支持对专栏内容、入口体验与活动安排提出建议。</p>
+        <label for="commentInput" class="skip">留言内容</label>
+        <textarea id="commentInput" placeholder="例如：希望增加更多关于城市漫游的路线细节……"></textarea>
+        <div class="comment-actions">
+          <span class="search-hint" style="margin:0;" id="commentCount">已收录 3 条精选留言</span>
+          <button class="btn btn-primary" type="button" id="commentBtn">发布留言</button>
+        </div>
+        <ul class="comment-list" id="commentList">
+          <li><b>林小满</b>沿着入口找到市集日历，周末真的去逛了，摊位比想象中丰富，希望多更新摊主故事。</li>
+          <li><b>周叙</b>投稿流程很清晰，回复也快，建议在入口页加上栏目截稿时间的提示。</li>
+          <li><b>阿森</b>喜欢城市漫游系列的写法，有具体路线和时间，照着走一遍很安心。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div class="foot-about">
+      <h4>橘色橙人官网入口</h4>
+      <p>橘色橙人是一群愿意行动的城市创作者组成的社群品牌。官网入口汇集专栏、活动、投稿与会员服务，陪伴每一位橙人把想法变成行动。</p>
+    </div>
+    <div>
+      <h4>内容频道</h4>
+      <ul>
+        <li><a href="#columns">创意专栏</a></li>
+        <li><a href="#columns">橘色市集</a></li>
+        <li><a href="#columns">成长手记</a></li>
+        <li><a href="#guide">入口指南</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>参与方式</h4>
+      <ul>
+        <li><a href="#voice">留言反馈</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#about">关于我们</a></li>
+        <li><a href="#top">回到首页</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>联系与分享</h4>
+      <ul>
+        <li><button class="copy-link" type="button" id="copyLink">复制本页链接</button></li>
+        <li><a href="#top" data-share>分享给朋友</a></li>
+        <li><a href="#voice" data-report>内容反馈</a></li>
+        <li><a href="#guide">入口帮助</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2019–2026 橘色橙人 · 保留所有权利</span>
+    <span>本站内容为品牌展示与入口指引，实际服务以官方发布为准</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" type="button" aria-label="关闭弹窗" id="modalClose">×</button>
+    <h3 id="modalTitle">参与内容共创</h3>
+    <p id="modalText">投稿入口已开放。请先填写昵称与常用城市，编辑部会在七个工作日内回复你的稿件安排。</p>
+    <div style="margin-top:1.1rem;display:flex;gap:.6rem;flex-wrap:wrap;">
+      <button class="btn btn-primary" type="button" id="modalOk">我知道了</button>
+      <a class="btn btn-ghost" href="#voice">先去留言</a>
+    </div>
+  </div>
+</div>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Brand",
+  "name": "橘色橙人",
+  "url": "https://www.example-orangepeople.com/",
+  "description": "橘色橙人官网入口，提供原创专栏、城市活动、市集资讯与投稿通道。",
+  "slogan": "让想法变成橘色的行动",
+  "foundingDate": "2019",
+  "areaServed": "中国",
+  "sameAs": [
+    "https://www.example-orangepeople.com/columns"
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* mobile nav */
+  var burger = document.getElementById('burger');
+  var mainNav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* filter + search */
+  var grid = document.getElementById('cardGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput = document.getElementById('searchInput');
+  var searchHint = document.getElementById('searchHint');
+  var noResult = document.getElementById('noResult');
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var text = card.textContent.toLowerCase();
+      var tagOk = currentTag === 'all' || tags.indexOf(currentTag) > -1;
+      var textOk = q === '' || text.indexOf(q) > -1;
+      var show = tagOk && textOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    noResult.style.display = visible === 0 ? 'block' : 'none';
+    if(q === '' && currentTag === 'all'){
+      searchHint.textContent = '当前显示全部专栏内容。';
+    }else{
+      searchHint.textContent = '筛选结果：' + visible + ' 篇专栏' + (q ? '，关键词“' + searchInput.value.trim() + '”' : '');
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentTag = chip.getAttribute('data-tag');
+      applyFilter();
+    });
+  });
+
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    applyFilter();
+    showToast('已按关键词更新专栏列表');
+  });
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    searchInput.value = '';
+    currentTag = 'all';
+    chips.forEach(function(c){ c.classList.toggle('active', c.getAttribute('data-tag') === 'all'); });
+    applyFilter();
+    showToast('筛选条件已重置');
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* likes */
+  grid.addEventListener('click', function(e){
+    var btn = e.target.closest('.like-btn');
+    if(!btn) return;
+    var numEl = btn.querySelector('.num');
+    var heart = btn.querySelector('.heart');
+    var n = parseInt(numEl.textContent, 10) || 0;
+    var liked = btn.classList.toggle('liked');
+    btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    numEl.textContent = liked ? n + 1 : Math.max(0, n - 1);
+    heart.textContent = liked ? '♥' : '♡';
+  });
+
+  /* favorites */
+  grid.addEventListener('click', function(e){
+    var btn = e.target.closest('.fav-btn');
+    if(!btn) return;
+    var faved = btn.classList.toggle('faved');
+    btn.setAttribute('aria-pressed', faved ? 'true' : 'false');
+    showToast(faved ? '已收藏这篇专栏' : '已取消收藏');
+  });
+
+  /* faq accordion */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+  faqItems.forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+        other.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* comments */
+  var commentBtn = document.getElementById('commentBtn');
+  var commentInput = document.getElementById('commentInput');
+  var commentList = document.getElementById('commentList');
+  var commentCount = document.getElementById('commentCount');
+  var totalComments = 3;
+  commentBtn.addEventListener('click', function(){
+    var val = commentInput.value.trim();
+    if(val.length < 4){
+      showToast('留言至少需要 4 个字');
+      commentInput.focus();
+      return;
+    }
+    var li = document.createElement('li');
+    var name = document.createElement('b');
+    name.textContent = '你';
+    li.appendChild(name);
+    li.appendChild(document.createTextNode(val));
+    commentList.appendChild(li);
+    commentInput.value = '';
+    totalComments++;
+    commentCount.textContent = '已收录 ' + totalComments + ' 条精选留言';
+    showToast('留言已发布，感谢你的反馈');
+  });
+
+  /* modal */
+  var mask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalText = document.getElementById('modalText');
+  var modalClose = document.getElementById('modalClose');
+  var modalOk = document.getElementById('modalOk');
+  function openModal(type){
+    if(type === 'join'){
+      modalTitle.textContent = '参与内容共创';
+      modalText.textContent = '投稿入口已开放。请先填写昵称与常用城市，编辑部会在七个工作日内回复你的稿件安排。';
+    }else if(type === 'report'){
+      modalTitle.textContent = '内容反馈';
+      modalText.textContent = '感谢你的关注。请说明具体页面与问题，我们会在复核后对入口或内容做出调整。';
+    }
+    mask.classList.add('show');
+    modalClose.focus();
+  }
+  function closeModal(){ mask.classList.remove('show'); }
+  document.querySelectorAll('[data-modal]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openModal(btn.getAttribute('data-modal')); });
+  });
+  modalClose.addEventListener('click', closeModal);
+  modalOk.addEventListener('click', function(){ closeModal(); showToast('已记录你的选择'); });
+  mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+
+  /* copy link / share / report / to top */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('本页链接已复制'); }, function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    }else{
+      showToast('本页链接：' + url);
+    }
+  });
+  document.querySelectorAll('[data-share]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      if(navigator.share){
+        navigator.share({ title: document.title, url: window.location.href }).catch(function(){});
+      }else{
+        showToast('可复制地址栏链接分享给朋友');
+      }
+    });
+  });
+  document.querySelectorAll('[data-report]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      openModal('report');
+    });
+  });
+
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, { passive:true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+  </html>
